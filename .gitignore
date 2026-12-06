@@ -1,8 +1,10 @@
 # Compiled files
 MusicMate.exe
+MusicMate
 *.o
 
-# User-generated data
+# User-generated local data
 user_profile.txt
 playlist.txt
 feedback.txt
+history.txt

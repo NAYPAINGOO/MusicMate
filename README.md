@@ -1,219 +1,111 @@
-# MusicMate - Personalised Music Preference & Recommendation System
+# MusicMate 2.0 - Personalised Music Preference & Recommendation System
 
-**MusicMate** is a console-based music preference and recommendation system developed entirely using the C programming language.
+**MusicMate** is a console-based music preference and recommendation application developed entirely in standard C (C99). Users can maintain a local music profile, explore a built-in song library, receive ranked recommendations, manage a playlist, give song feedback, and record listening activity.
 
-The application allows users to create a music profile, select preferred genres, moods, languages and artists, and receive personalised song recommendations based on their preferences.
+Version 2.0 expands the library to **40 songs** and adds search, playlist removal, listening history, statistics, and an improved recommendation score.
 
-MusicMate uses a **rule-based weighted scoring algorithm** to rank songs according to user preferences and feedback. Users can also create personal playlists and save their preferences between sessions.
+> MusicMate manages music information and recommendations. It does not stream or play audio files. Listening history is recorded when a user manually marks a song as listened to.
 
----
+## Features
 
-## 1. Project Overview
+- **User profile:** create a local profile, change the username, and update genre, mood, language, and favourite-artist preferences.
+- **40-song library:** browse songs across Pop, Rock, R&B, Hip-Hop, Jazz, Classical, K-Pop, Alternative, Indie, and Folk.
+- **Personalised recommendations:** calculate and rank songs using weighted preference matching, feedback, and a small discovery bonus.
+- **Search:** find songs by title, artist, genre, mood, language, or across all fields. Search is case-insensitive and supports partial matches.
+- **Playlist management:** add songs, view the playlist, prevent duplicate entries, and remove songs by ID.
+- **Like/dislike feedback:** save feedback counts and use them to adjust future recommendation scores.
+- **Listening history:** manually record songs as listened to and review the most recent activity.
+- **Music statistics:** view library and playlist sizes, listening totals, unique songs listened to, feedback totals, most-listened song, and listening activity by genre.
+- **Local file storage:** preserve profile, playlist, feedback, and history between sessions without a database.
 
-| Information | Details |
-|---|---|
-| Project Name | MusicMate |
-| Project Type | Console-Based Application |
-| Programming Language | C |
-| C Standard | C99 |
-| Compiler | GCC |
-| Data Storage | Text File Handling |
-| External Libraries | Not required |
-| Database | Not required |
+## Recommendation algorithm
 
-### Project Objectives
+Each song receives a base preference score out of 100:
 
-- Develop a music recommendation system using C programming.
-- Allow users to customise their music preferences.
-- Recommend songs based on multiple preference categories.
-- Apply a weighted scoring algorithm to rank recommendations.
-- Implement file handling to preserve user information.
-- Demonstrate practical applications of fundamental and intermediate C programming concepts.
-
----
-
-## 2. Key Features
-
-### 2.1 User Profile Management
-- Create and view a personal music profile.
-- Enter a username.
-- Select preferred music genres, mood and language.
-- Enter a favourite artist.
-- View and update personal preferences.
-
-### 2.2 Personalised Music Recommendations
-
-The system analyses the user's preferences, calculates a recommendation score for each song, sorts the songs from highest to lowest score, and displays the five highest-scoring recommendations.
-
-### 2.3 Music Library
-
-The application contains a built-in collection of 20 songs with information including:
-- Song title
-- Artist
-- Genre
-- Mood
-- Language
-
-### 2.4 Personal Playlist Management
-- Add songs using their song IDs.
-- View saved playlist entries.
-- Prevent duplicate songs.
-- Preserve playlist information between sessions.
-
-### 2.5 Like and Dislike Feedback
-
-Users can provide feedback on individual songs.
-- Likes increase a song's recommendation score.
-- Dislikes decrease a song's recommendation score.
-- Feedback is saved and used in subsequent recommendation calculations.
-
-### 2.6 Automatic Data Storage
-
-The system uses standard C file handling to save and retrieve user profile, playlist and feedback information without requiring a database.
-
----
-
-## 3. How the Recommendation Algorithm Works
-
-MusicMate uses a **rule-based weighted scoring algorithm**. Each song receives points according to how well it matches the user's selected preferences.
-
-### Preference Scoring System
-
-| Preference Category | Points |
+| Preference match | Points |
 |---|---:|
-| Genre Match | 40 |
-| Mood Match | 30 |
-| Language Match | 20 |
-| Favourite Artist Match | 10 |
-| **Maximum Preference Score** | **100** |
+| Genre | 35 |
+| Mood | 25 |
+| Language | 15 |
+| Favourite artist | 25 |
+| **Maximum base score** | **100** |
 
-If a preference is set to `Any`, the song receives the points for that category regardless of its value.
+If a preference is set to `Any`, the song receives the points for that category.
 
-### Feedback Adjustment
+Feedback then adjusts the score:
 
-The system also considers previous likes and dislikes:
+```text
+Feedback adjustment = (likes * 3) - (dislikes * 4)
+```
 
-`Feedback Adjustment = (Likes * 3) - (Dislikes * 5)`
+The feedback adjustment is capped between **-20 and +20**. Songs that have not yet been marked as listened to receive a **+5 discovery bonus**.
 
-The feedback adjustment is capped between -20 and +20 points.
+```text
+Final recommendation score = base preference score
+                            + feedback adjustment
+                            + discovery bonus
+```
 
-### Final Recommendation Score
+The program sorts the library by final score and displays the five highest-ranked songs. This is a transparent, rule-based algorithm; it does not use machine learning or claim to learn autonomously.
 
-`Final Score = Preference Score + Feedback Adjustment`
-
-### Recommendation Process
-
-1. Load the user's saved preferences and feedback.
-2. Compare each song against the selected preferences.
-3. Calculate the preference score.
-4. Apply the like/dislike feedback adjustment.
-5. Sort songs from highest to lowest score.
-6. Display the top five recommendations.
-
-**Note:** This is a predefined, rule-based recommendation system. It does not use machine learning or artificial intelligence.
-
----
-
-## 4. Application Workflow
-
-1. Launch the application.
-2. Load an existing profile or create a new profile.
-3. Select or update music preferences.
-4. Browse the available song library.
-5. Generate personalised recommendations.
-6. Add preferred songs to a playlist.
-7. Provide like or dislike feedback.
-8. Exit the application; profile, playlist and feedback data are saved.
-
----
-
-## 5. Main Menu
+## Main menu
 
 | Option | Function |
+|---:|---|
+| 1 | View user profile |
+| 2 | Manage profile and preferences |
+| 3 | Get personalised recommendations |
+| 4 | Browse all songs |
+| 5 | Search songs |
+| 6 | Add a song to playlist |
+| 7 | View playlist |
+| 8 | Remove a song from playlist |
+| 9 | Give song feedback (Like/Dislike) |
+| 10 | Record a song as listened |
+| 11 | View listening history |
+| 12 | View music statistics |
+| 13 | Exit and save data |
+
+## Application interface previews
+
+The images below are rendered captures of output produced by the MusicMate 2.0 C program during test runs. They show actual program text and results, but are not direct desktop screenshots from a user's Windows session.
+
+### Main menu
+![MusicMate main menu](screenshots/01-main-menu.png)
+
+### User profile
+![MusicMate user profile](screenshots/02-user-profile.png)
+
+### Personalised recommendations
+![MusicMate recommendations](screenshots/03-recommendations.png)
+
+### Personal playlist
+![MusicMate playlist](screenshots/04-playlist.png)
+
+## C programming concepts
+
+| Concept | How it is used |
 |---|---|
-| 1 | View User Profile |
-| 2 | Update Music Preferences |
-| 3 | Get Song Recommendations |
-| 4 | Browse All Songs |
-| 5 | Add a Song to Playlist |
-| 6 | View My Playlist |
-| 7 | Give Song Feedback (Like/Dislike) |
-| 8 | Exit and Save Data |
+| Variables and data types | Store preferences, song data, scores, and counters |
+| Structures (`struct`) | Represent songs, user profiles, and history entries |
+| Arrays | Store the music library, playlist, and recent history |
+| Functions | Separate the application into reusable operations |
+| Conditional statements | Validate input and match preferences |
+| `switch` statement | Handle menu selections |
+| Loops | Browse songs, search, calculate scores, and display results |
+| String handling | Compare preferences and perform case-insensitive searches |
+| File handling | Load and save profile, playlist, feedback, and history |
+| Searching | Find songs by ID or text fields |
+| Sorting | Rank recommendations by score |
 
----
-
-## 6. Application Interface Previews
-
-The following terminal-style visuals illustrate the main workflows and outputs of MusicMate. **They are recreated presentation previews, not direct screenshots captured from a live program session.**
-
-### 6.1 Main Menu
-
-![MusicMate Main Menu](screenshots/01-main-menu.png)
-
-### 6.2 User Profile
-
-![MusicMate User Profile](screenshots/02-user-profile.png)
-
-### 6.3 Personalised Recommendations
-
-![MusicMate Recommendations](screenshots/03-recommendations.png)
-
-### 6.4 Personal Playlist
-
-![MusicMate Playlist](screenshots/04-playlist.png)
-
----
-
-## 7. C Programming Concepts Applied
-
-| C Concept | Application |
-|---|---|
-| Variables and Data Types | Store user preferences and song information |
-| Structures (`struct`) | Organise user profiles and song records |
-| Arrays | Store the song library and playlist |
-| Functions | Divide the program into manageable modules |
-| Conditional Statements | Check preference matches and user feedback |
-| Switch Case | Control the main menu |
-| Loops | Process songs and display recommendations |
-| String Handling | Compare and manage user preferences |
-| File Handling | Save and retrieve user data |
-| Searching | Find songs using their IDs |
-| Sorting | Rank songs according to recommendation scores |
-
-### Important Functions
-
-- `create_or_update_profile()` - Creates or updates user preferences.
-- `calculate_recommendation_score()` - Calculates the score for each song.
-- `recommend_songs()` - Sorts songs and displays recommendations.
-- `browse_songs()` - Displays the complete music library.
-- `add_to_playlist()` - Adds selected songs to the playlist.
-- `give_feedback()` - Records likes and dislikes.
-- `save_profile()` and `load_profile()` - Manage user profile storage.
-
----
-
-## 8. Data Storage and File Handling
-
-MusicMate automatically creates and manages three text files:
-
-| File | Purpose |
-|---|---|
-| `user_profile.txt` | Stores username and music preferences |
-| `playlist.txt` | Stores selected song IDs |
-| `feedback.txt` | Stores like and dislike counts for each song |
-
-These files allow the application to preserve information between sessions. The application supports one local user profile at a time. Feedback counts are maintained per song rather than separately for different users.
-
----
-
-## 9. Project Structure
+## Project files and local data
 
 ```text
 MusicMate/
-|
 |-- music_preference_system.c
 |-- README.md
 |-- README_MusicMate.txt
+|-- CHANGELOG.md
 |-- .gitignore
 `-- screenshots/
     |-- 01-main-menu.png
@@ -222,108 +114,73 @@ MusicMate/
     `-- 04-playlist.png
 ```
 
-The three data files are generated automatically when the application runs and are excluded from the Git repository through `.gitignore`.
+The application creates these local data files when needed:
 
----
+| File | Contents |
+|---|---|
+| `user_profile.txt` | Username and music preferences |
+| `playlist.txt` | Song IDs in the user's playlist |
+| `feedback.txt` | Like and dislike totals for each song |
+| `history.txt` | Manually recorded listening events and timestamps (up to the 100 most recent records) |
 
-## 10. Installation and Execution
+These data files are local and are excluded from Git by `.gitignore`. The program supports one local profile at a time. Feedback counts are stored per song on that computer, not separately for multiple accounts.
 
-### Requirements
-- GCC Compiler
-- Windows, Linux or macOS
-- Terminal or Command Prompt
+**Existing MusicMate data compatibility:** the original 20 song IDs and the profile, playlist, and feedback text-file formats are retained. The new history file is created when a song is first recorded in Version 2.0. Keep your existing data files in the same folder as the executable to continue using them.
 
-### Step 1: Clone the Repository
+## Requirements
+
+- GCC compiler
+- Windows, Linux, or macOS terminal
+- No database or third-party C libraries required
+
+## Compile and run
+
+Clone the repository:
 
 ```bash
 git clone https://github.com/NAYPAINGOO/MusicMate.git
-```
-
-### Step 2: Open the Project Folder
-
-```bash
 cd MusicMate
 ```
 
-### Step 3: Compile the Program
+Compile with GCC:
 
-**Windows:**
-
-```bash
-gcc -std=c99 -Wall -Wextra music_preference_system.c -o MusicMate.exe
-```
-
-**Linux/macOS:**
-
-```bash
-gcc -std=c99 -Wall -Wextra music_preference_system.c -o MusicMate
-```
-
-### Step 4: Run the Application
-
-**Windows PowerShell:**
+**Windows PowerShell**
 
 ```powershell
+gcc -std=c99 -Wall -Wextra -pedantic music_preference_system.c -o MusicMate.exe
 .\MusicMate.exe
 ```
 
-**Linux/macOS:**
+**Linux / macOS**
 
 ```bash
+gcc -std=c99 -Wall -Wextra -pedantic music_preference_system.c -o MusicMate
 ./MusicMate
 ```
 
----
+## Build and test verification
 
-## 11. Current Project Limitations
+The Version 2.0 source was compiled with GCC using `-std=c99 -Wall -Wextra -pedantic` without compiler warnings. A scripted smoke test exercised profile display, recommendations, case-insensitive search, playlist add/view/remove, like feedback, listening-history recording, statistics, and data saving.
 
-- The application runs through a command-line interface.
-- It manages music recommendations but does not play actual MP3 or audio files.
-- The music library contains 20 predefined songs.
-- The application supports one local user profile at a time.
-- Music information is stored locally rather than retrieved from an online music platform.
+## Current limitations
 
----
+- The interface is command-line based.
+- The application does not play MP3 files or connect to streaming services.
+- The song library is predefined in the C source file.
+- One local user profile is supported at a time.
+- Listening history is based on manual user entries, not automatic playback detection.
+- Feedback is stored per song on the local computer, not per individual account.
 
-## 12. Future Improvements
+## Future improvements
 
-Potential enhancements include:
-- Expand the music library with more songs and artists.
-- Introduce multiple user accounts and individual profiles.
-- Improve recommendation accuracy using more advanced algorithms.
-- Add song searching and filtering.
-- Introduce playlist editing and song removal.
-- Develop a graphical user interface.
-- Explore audio playback and online music integration through additional libraries or services.
+- Add more songs and allow users to maintain a custom library.
+- Support multiple local user profiles.
+- Add playlist renaming and export.
+- Add more advanced recommendation rules and evaluation tests.
+- Consider audio playback through a suitable library in a future version.
 
----
+## Learning outcomes
 
-## 13. Learning Outcomes
+This project applies C programming fundamentals and intermediate concepts to a practical recommendation workflow. It demonstrates structured data, functions, arrays, string processing, searching, sorting, input validation, and persistent file handling.
 
-Through this project, I applied C programming concepts to develop a practical application involving user input, structured data management, recommendation logic, searching, sorting and file handling.
-
-The project also provided an opportunity to understand how personalised recommendation systems can be implemented using a transparent, rule-based scoring approach.
-
----
-
-**Developed as a C Programming Project.**
-
-**MusicMate - Discover Music That Matches You.**
-
----
-
-## Application Screenshots
-
-> The following are illustrative terminal-style previews of MusicMate's features, not direct screen captures of a live program session.
-
-### 1. Main Menu
-![Main Menu](screenshots/01-main-menu.png)
-
-### 2. User Profile
-![User Profile](screenshots/02-user-profile.png)
-
-### 3. Personalised Recommendations
-![Recommendations](screenshots/03-recommendations.png)
-
-### 4. Personal Playlist
-![Playlist](screenshots/04-playlist.png)
+**MusicMate 2.0 - Discover music that matches your preferences.**
